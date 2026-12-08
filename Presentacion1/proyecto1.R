@@ -163,7 +163,7 @@ modelos_2017 <- train_2017 |>
   )
 
 # Primera evaluación: innovaciones de los modelos ajustados con train 2017.
-ljung_2017 <- modelos_2017 |> augment() |> features(.innov, ljung_box, lag = 16)
+ljung_2017 <- modelos_2017 |> augment() |> features(.innov, ljung_box, lag = 18)
 print(ljung_2017)
 g_residuos_drift <- modelos_2017 |> select(Drift_log) |> gg_tsresiduals(lag_max = 36)
 print(g_residuos_drift)
